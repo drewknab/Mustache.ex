@@ -42,6 +42,6 @@ defmodule MustacheTest do
     </html>
     """
     actual = Mustache.render(template, data)
-    assert String.strip(actual) == String.strip(expected)
+    assert String.trim(actual) == String.trim(expected)
   end
 end

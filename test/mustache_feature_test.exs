@@ -98,6 +98,13 @@ defmodule MustacheFeatureTest do
               %{people: [%{name: "Joe"}, %{name: "Jill"}]}) == "\"Joe Jill \""
   end
 
+  test "Section Interpolation - Flat Object" do
+    template = "\"{{#mph}}{{speed}} mph{{/mph}}{{^mph}}{{speed}} kph{{/mph}}\""
+
+    assert Mustache.render(template, %{mph: true, speed: 24}) == "\"24 mph\""
+    assert Mustache.render(template, %{mph: false, speed: 24}) == "\"24 kph\""
+  end
+
   #Whitespace sensitivity
 
   test "Interpolation - Surrounding Whitespace" do

@@ -41,14 +41,14 @@ defmodule Mustache do
       [full, predicate, var, body] ->
         val = indifferent_access(data, var)
         section_val = case predicate do
-          "#" -> process_if(body, val)
-          "^" -> process_unless(body, val)
+          "#" -> process_if(body, val, data)
+          "^" -> process_unless(body, val, data)
         end
         process_section(String.replace(template, full, section_val), data)
     end
   end
 
-  defp process_if(template, val) do
+  defp process_if(template, val, data) do
     case val do
       nil -> ""
       false -> ""
@@ -56,14 +56,15 @@ defmodule Mustache do
       [_ | _] -> val
                  |> Stream.map(&(render(template, &1)))
                  |> Enum.join()
+      true -> render(template, data)
       val -> render(template, val)
     end
   end
 
-  defp process_unless(template, val) do
+  defp process_unless(template, val, data) do
     case val do
       nil -> render(template, val)
-      false -> render(template, val)
+      false -> render(template, data)
       [] -> render(template, val)
       _val -> ""
     end
